@@ -5,64 +5,45 @@
 	import Twitch from '#lib/icons/twitch.svelte';
 	import V4 from '#lib/icons/v4.svelte';
 	import Youtube from '#lib/icons/youtube.svelte';
+	import Discord from '#lib/icons/discord.svelte';
+	import Email from '#lib/icons/email.svelte';
 
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
-	let show = $state(false);
-	let smalltitle = $state(false);
+
+	let show = $state(true);
+	let smalltitle = $state(true);
 	let navbar = $state(false);
 	let oldal = $state('home');
 
-	let prepage = page.url.searchParams.get('page');
-
-	onMount(async () => {
-		if (prepage) {
-			show = true;
-			if (prepage === 'home') await homescreen(false);
-			if (prepage === 'projects') await projects(false);
-			if (prepage === 'contacts') await contacts(false);
-		} else {
-			setTimeout(() => {
-				show = true;
-			}, 50);
-			setTimeout(() => {
-				meta = false;
-			}, 2000);
-		}
+	onMount(() => {
+		setTimeout(() => {
+			smalltitle = false;
+			navbar = true;
+			meta = false;
+		}, 200);
 	});
 	let meta = $state(true);
 
-	async function homescreen(go = true) {
+	async function homescreen() {
 		oldal = 'home';
 		smalltitle = false;
-		meta = true;
+		meta = false;
 		navbar = true;
-		if (go)
-			await goto(`?page=${oldal}`, {
-				refreshAll: true
-			});
 	}
 
-	async function projects(go = true) {
+	async function projects() {
 		smalltitle = true;
 		meta = true;
 		navbar = true;
 		oldal = 'projects';
-		if (go)
-			await goto(`?page=${oldal}`, {
-				refreshAll: true
-			});
 	}
 
-	async function contacts(go = true) {
+	async function contacts() {
 		smalltitle = true;
 		meta = true;
 		navbar = true;
 		oldal = 'contacts';
-		if (go)
-			await goto(`?page=${oldal}`, {
-				refreshAll: true
-			});
 	}
 </script>
 
@@ -81,7 +62,7 @@
 {#if show}
 	<div
 		transition:fade={{ duration: 300 }}
-		class={`absolute left-1/2 -translate-x-1/2 content-center items-center justify-center text-center transition-all duration-700 select-none ${meta && !smalltitle ? 'top-1/2 -translate-y-1/2' : 'top-8'}`}
+		class={`absolute left-1/2 -translate-x-1/2 content-center items-center justify-center text-center transition-all duration-700 select-none ${meta && !smalltitle ? 'top-1/2 -translate-y-1/2' : smalltitle ? 'top-8' : 'top-1/4'}`}
 	>
 		<h1
 			class={`text-csano pointer-events-none mb-0 transition-all duration-700 ${smalltitle ? 'text-xl font-bold' : 'text-5xl font-thin tracking-widest md:text-9xl'}`}
@@ -105,20 +86,6 @@
 		<h2 class="text-3xl font-light tracking-widest" in:fade={{ duration: 500, delay: 1300 }}>
 			Kézzel, hús-vér munkával, nem AI által.
 		</h2>
-		<button
-			in:fade={{ duration: 700, delay: 1900 }}
-			onclick={async () => await projects()}
-			class="bg-csano hover:bg-csano-dark mt-6 animate-pulse cursor-pointer rounded-2xl px-4 py-2 text-3xl font-medium text-black transition-all duration-300"
-		>
-			Projektjeim
-		</button>
-		<button
-			in:fade={{ duration: 700, delay: 1900 }}
-			onclick={async () => await contacts()}
-			class="bg-csano hover:bg-csano-dark mt-6 animate-pulse cursor-pointer rounded-2xl px-4 py-2 text-3xl font-medium text-black transition-all duration-300"
-		>
-			Elérhetőségeim
-		</button>
 	</div>
 {/if}
 
@@ -204,6 +171,7 @@
 		class="absolute top-1/2 left-1/2 -translate-1/2 content-center items-center justify-center text-center text-white transition-all"
 	>
 		<h1 class="text-csano text-4xl font-bold">Elérhetőségeim</h1>
+		<h2>Choose your poison</h2>
 		<div class="mt-5 flex items-center justify-center gap-2 sm:gap-4 md:gap-8">
 			<a href="https://github.com/HVCsano" target="_blank">
 				<Github stilus="group" pstilus="group-hover:fill-[#76FF7A] duration-300 transition-all" />
@@ -216,6 +184,12 @@
 			</a>
 			<a href="https://forum.see-game.com/members/10990/" target="_blank">
 				<V4 stilus="group" pstilus="group-hover:fill-[#76FF7A] duration-300 transition-all" />
+			</a>
+			<a href="https://discord.com/users/440489260345458690" target="_blank">
+				<Discord stilus="group" pstilus="group-hover:fill-[#76FF7A] duration-300 transition-all" />
+			</a>
+			<a href="mailto:me@csano.hu">
+				<Email stilus="group" pstilus="group-hover:fill-[#76FF7A] duration-300 transition-all" />
 			</a>
 		</div>
 	</div>
