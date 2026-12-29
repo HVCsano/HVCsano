@@ -1,4 +1,0 @@
-
-name = "hvcsano"
-compatibility_flags = ["nodejs_compat"]
-compatibility_date = "2025-04-02"
