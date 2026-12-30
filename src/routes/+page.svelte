@@ -20,7 +20,9 @@
 		setTimeout(() => {
 			smalltitle = false;
 			navbar = true;
-			meta = false;
+			setTimeout(() => {
+				meta = false;
+			}, 500);
 		}, 200);
 	});
 	let meta = $state(true);
@@ -28,8 +30,10 @@
 	async function homescreen() {
 		oldal = 'home';
 		smalltitle = false;
-		meta = false;
 		navbar = true;
+		setTimeout(() => {
+			meta = false;
+		}, 500);
 	}
 
 	async function projects() {
@@ -50,22 +54,14 @@
 <div class="pointer-events-none -z-40 bg-black select-none selection:opacity-0">
 	<img src="/bg.jpg" class="-z-40 h-screen w-screen opacity-50" alt="" />
 </div>
-<div
-	class="absolute top-0 left-0 z-40 flex h-full w-full flex-col items-center justify-center bg-black lg:hidden"
->
-	<h1 class="text-csano text-center text-3xl font-light tracking-widest">
-		Telefonon kérlek ne nézd meg az oldalt 🙏
-	</h1>
-	<h2 class="text-center text-2xl text-gray-400">Nyugi, egyszer majd az is eljön.</h2>
-</div>
 
 {#if show}
 	<div
 		transition:fade={{ duration: 300 }}
-		class={`absolute left-1/2 -translate-x-1/2 content-center items-center justify-center text-center transition-all duration-700 select-none ${meta && !smalltitle ? 'top-1/2 -translate-y-1/2' : smalltitle ? 'top-8' : 'top-1/4'}`}
+		class={`absolute left-1/2 w-full -translate-x-1/2 content-center items-center justify-center px-4 text-center transition-all duration-700 select-none ${meta && !smalltitle ? 'top-1/2 -translate-y-1/2' : smalltitle ? 'top-1 lg:top-8' : 'top-1/2 -translate-y-1/2'}`}
 	>
 		<h1
-			class={`text-csano pointer-events-none mb-0 transition-all duration-700 ${smalltitle ? 'text-xl font-bold' : 'text-5xl font-thin tracking-widest md:text-9xl'}`}
+			class={`text-csano pointer-events-none mb-0 transition-all duration-700 ${smalltitle ? 'text-xl font-bold' : 'text-5xl font-extralight tracking-widest md:text-9xl lg:font-thin'}`}
 		>
 			HVCsano
 		</h1>
@@ -74,41 +70,40 @@
 				- Csanó (t͡ʃɒnoː) -
 			</h2>
 		{/if}
-	</div>
-{/if}
-
-{#if !meta}
-	<div
-		in:fade={{ duration: 500, delay: 700 }}
-		class="absolute top-1/2 left-1/2 -translate-1/2 content-center items-center justify-center text-center text-white transition-all"
-	>
-		<h1 class="text-csano text-4xl font-bold">Minőségi weboldalak és alkalmazások</h1>
-		<h2 class="text-3xl font-light tracking-widest" in:fade={{ duration: 500, delay: 1300 }}>
-			Kézzel, hús-vér munkával, nem AI által.
-		</h2>
+		<div
+			class={`${meta ? 'opacity-0' : 'opacity-100'} mt-8 flex flex-col content-center items-center justify-center text-center text-white transition-all duration-500`}
+		>
+			<h1 class="text-csano text-2xl font-bold lg:text-4xl">Minőségi weboldalak és alkalmazások</h1>
+			<h2
+				class="text-lg font-light tracking-widest lg:text-3xl"
+				in:fade={{ duration: 500, delay: 1300 }}
+			>
+				Kézzel, hús-vér munkával, nem AI által.
+			</h2>
+		</div>
 	</div>
 {/if}
 
 {#if navbar}
 	<div
 		transition:fade={{ duration: 700, delay: 700 }}
-		class="absolute top-8 left-10 content-center items-center justify-center text-center text-white transition-all"
+		class="absolute top-8 left-1/2 flex -translate-x-1/2 content-center items-center justify-center gap-2 text-center text-white transition-all lg:left-10 lg:translate-0"
 	>
 		<button
 			onclick={async () => await homescreen()}
-			class={`${oldal === 'home' ? 'bg-csano' : 'bg-csano-dark'} cursor-pointer rounded-lg px-2 py-1 text-xl font-medium text-black transition-all duration-300 hover:animate-pulse`}
+			class={`${oldal === 'home' ? 'bg-csano' : 'bg-csano-dark'} cursor-pointer rounded-lg px-1 font-medium text-black transition-all duration-300 hover:animate-pulse lg:px-2 lg:py-1 lg:text-xl`}
 		>
 			Kezdőlap
 		</button>
 		<button
 			onclick={async () => await projects()}
-			class={`${oldal === 'projects' ? 'bg-csano' : 'bg-csano-dark'} cursor-pointer rounded-lg px-2 py-1 text-xl font-medium text-black transition-all duration-300 hover:animate-pulse`}
+			class={`${oldal === 'projects' ? 'bg-csano' : 'bg-csano-dark'} cursor-pointer rounded-lg px-1 font-medium text-black transition-all duration-300 hover:animate-pulse lg:px-2 lg:py-1 lg:text-xl`}
 		>
 			Projektjeim
 		</button>
 		<button
 			onclick={async () => await contacts()}
-			class={`${oldal === 'contacts' ? 'bg-csano' : 'bg-csano-dark'} cursor-pointer rounded-lg px-2 py-1 text-xl font-medium text-black transition-all duration-300 hover:animate-pulse`}
+			class={`${oldal === 'contacts' ? 'bg-csano' : 'bg-csano-dark'} cursor-pointer rounded-lg px-1 font-medium text-black transition-all duration-300 hover:animate-pulse lg:px-2 lg:py-1 lg:text-xl`}
 		>
 			Elérhetőségeim
 		</button>
@@ -118,12 +113,12 @@
 {#if oldal === 'projects'}
 	<div
 		in:fade={{ duration: 500, delay: 200 }}
-		class="absolute top-1/2 left-1/2 -translate-1/2 content-center items-center justify-center text-center text-white transition-all"
+		class="absolute bottom-4 left-1/2 w-full -translate-x-1/2 content-center items-center justify-center px-4 text-center text-white transition-all lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 xl:w-[60dvw]"
 	>
-		<h1 class="text-csano text-4xl font-bold">Projektjeim</h1>
+		<h1 class="text-csano text-2xl font-bold lg:text-4xl">Projektjeim</h1>
 		<h2>Kattintással az összesnek elérhető a GitHubja vagy a weboldala.</h2>
 		<div
-			class="scrollbar-thumb-csano mt-6 grid max-h-[60dvh] grid-cols-2 gap-10 overflow-y-auto rounded-xl bg-black/75 p-6"
+			class="scrollbar-thumb-csano mt-6 grid max-h-[70dvh] grid-cols-1 gap-10 overflow-y-auto rounded-xl bg-black/75 p-6 lg:max-h-[60dvh] lg:grid-cols-2"
 		>
 			<a
 				href="https://github.com/HVCsano/SzimatLauncher"
@@ -172,7 +167,7 @@
 	>
 		<h1 class="text-csano text-4xl font-bold">Elérhetőségeim</h1>
 		<h2>Choose your poison</h2>
-		<div class="mt-5 flex items-center justify-center gap-2 sm:gap-4 md:gap-8">
+		<div class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-8">
 			<a href="https://github.com/HVCsano" target="_blank">
 				<Github stilus="group" pstilus="group-hover:fill-[#76FF7A] duration-300 transition-all" />
 			</a>
