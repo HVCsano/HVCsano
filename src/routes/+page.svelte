@@ -1,6 +1,4 @@
 <script>
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
 	import Github from '#lib/icons/github.svelte';
 	import Twitch from '#lib/icons/twitch.svelte';
 	import V4 from '#lib/icons/v4.svelte';
@@ -51,8 +49,8 @@
 	}
 </script>
 
-<div class="pointer-events-none -z-40 bg-black select-none selection:opacity-0">
-	<img src="/bg.jpg" class="-z-40 h-screen w-screen opacity-50" alt="" />
+<div class="pointer-events-none fixed inset-0 -z-40 overflow-hidden bg-black select-none">
+	<img src="/bg.jpg" class="h-full w-full object-cover opacity-50" alt="" />
 </div>
 
 {#if show}
